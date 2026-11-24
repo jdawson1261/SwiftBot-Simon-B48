@@ -1,0 +1,102 @@
+package Robot_API.B48;
+import swiftbot.*;
+import java.util.ArrayList;
+
+public class TestWhile {
+	static SwiftBotAPI swiftBot;
+	public static void main(String[] args) throws InterruptedException {
+		
+		int[] red = new int[] { 255, 0, 0 };
+		int[] blue = new int[] { 0, 0, 255 };
+		int[] green = new int[] { 0, 255, 0 };
+		int[] yellow = new int[] { 0, 255, 255 };
+		
+		
+	
+		boolean Contor = true;
+		ArrayList<String> sequence = new ArrayList<>();
+		
+		while (Contor) {
+			int randomNum = (int) (Math.random() * 4);
+
+			switch (randomNum) {
+				case 0:
+					sequence.add("A");
+					break;
+				case 1:
+					sequence.add("B");
+					break;
+				case 2:
+					sequence.add("X");
+					break;
+				case 3:
+					sequence.add("Y");
+					break;
+			}
+			for (String step : sequence) {
+	        switch(step) {
+	        
+	        case "A":
+	        	swiftBot.setUnderlight(Underlight.FRONT_LEFT, red);
+	        	swiftBot.wait(1500);
+	        	swiftBot.setUnderlight(Underlight.FRONT_LEFT, null);
+	        	break;
+	        case "B":
+	        	swiftBot.setUnderlight(Underlight.BACK_LEFT, blue);
+	        	swiftBot.wait(1500);
+	        	swiftBot.setUnderlight(Underlight.BACK_LEFT, null);
+	        	break;
+	        case "X":
+	        	swiftBot.setUnderlight(Underlight.FRONT_RIGHT, yellow);
+	        	swiftBot.wait(1500);
+	        	swiftBot.setUnderlight(Underlight.FRONT_RIGHT, null);
+	        	break;
+	        case "Y":
+	        	swiftBot.setUnderlight(Underlight.BACK_RIGHT, green);
+	        	swiftBot.wait(1500);
+	        	swiftBot.setUnderlight(Underlight.BACK_RIGHT, null);
+	        	break;
+	        	  	
+	        }
+	
+			}
+			
+			for (String step : sequence) {
+				
+				try {
+					long endtime = System.currentTimeMillis() + 4_000;
+					swiftBot.enableButton(Button.A, () -> {
+					
+						if(step != "A"){Contor = false;
+						break; }
+						continue;
+					});
+
+					swiftBot.enableButton(Button.B, () -> {
+						if(step != "B") {Contor = false;
+						break; }
+						continue;
+					});
+
+					swiftBot.enableButton(Button.X, () -> {
+						if(step != "X") {Contor = false;
+						break; }
+						continue;
+					});
+
+					swiftBot.enableButton(Button.Y, () -> {
+						if(step != "Y") {Contor = false;
+						break; }
+						continue;
+					});
+					while (System.currentTimeMillis() < endtime) {
+						; // This while loop does nothing for 2 seconds, confirming if the window for pressing the button has ended.
+					}
+			System.out.println("The time has ran out");
+			break;
+			}
+		}
+
+
+	}
+}
