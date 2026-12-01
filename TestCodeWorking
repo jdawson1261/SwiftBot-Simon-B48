@@ -14,13 +14,69 @@ public class TestWhile {
         int[] yellow = new int[] {255, 255, 0};
         swiftBot = SwiftBotAPI.INSTANCE;
         boolean[] Contor = {true};
-
+int t;
         ArrayList<String> sequence = new ArrayList<>();
+        
+        //DoDance();
 
         // Initialise SwiftBot here using your library's
         // required initialisation method.
 
+        String[] Difficulty = SetDifficulty( );
+
+    	
         while (Contor[0]) {
+      
+        	String[] pressedButton2 = {" "};
+
+        	if (sequence.size() % 5 == 0 && sequence.size() != 0) 
+        	{ t=0;
+        		swiftBot.disableButton(Button.A);
+        		swiftBot.disableButton(Button.Y);
+        		System.out.println("Do you want to quit? Y/N");
+        		swiftBot.setUnderlight(Underlight.FRONT_LEFT, red);
+        		swiftBot.setUnderlight(Underlight.BACK_RIGHT, green);
+        		swiftBot.enableButton(Button.A, () -> {        			
+                        System.out.println("See you again champ!");
+                        pressedButton2[0] = "A";                                         
+        		});
+        		swiftBot.enableButton(Button.Y, () -> {        			
+                  
+                    pressedButton2[0] = "Y";                                         
+        		});
+        		
+        		while (t<5000) {
+        	
+        			if (pressedButton2[0] == "A") 
+        			{
+        				Contor[0] = false;
+        				break;
+        			}
+        			else if (pressedButton2[0] == "Y") 
+        			{
+        				System.out.println("Lets keep going!");
+        				break;
+        			}
+        			Thread.sleep(100);
+        			t += 100;
+        		}
+        	}
+        	
+        	swiftBot.disableUnderlight(Underlight.FRONT_LEFT);
+        	swiftBot.disableUnderlight(Underlight.BACK_RIGHT);
+        	
+	
+        	if (Contor[0] == false) 
+        	{
+        		break;
+        	}
+        	
+
+        	
+        	
+        	
+        	
+        	
 
             int randomNum = (int) (Math.random() * 4);
 
@@ -42,29 +98,42 @@ public class TestWhile {
             // Display the sequence
             for (String step : sequence) {
             	
+            	int waitTime = 1000;
+            	if (Difficulty[0] == "Easy") {
+            		waitTime = 3000;
+            	}
+            	else if (Difficulty[0] == "Medium") {
+            		waitTime = 2000;
+            	}
+            	else if (Difficulty[0] == "Hard") {
+            		waitTime = 1000;
+            	}
+            	else if (Difficulty[0] == "Endless") {
+            		waitTime = 5000 - (sequence.size() * 10);
+            	}
                 switch (step) {
                 
                     case "A":
                         swiftBot.setUnderlight(Underlight.FRONT_LEFT, red);
-                        Thread.sleep(1000);
+                        Thread.sleep(waitTime);
                         swiftBot.disableUnderlight(Underlight.FRONT_LEFT);
                         break;
 
                     case "B":
                         swiftBot.setUnderlight(Underlight.BACK_LEFT, blue);
-                        Thread.sleep(1000);
+                        Thread.sleep(waitTime);
                         swiftBot.disableUnderlight(Underlight.BACK_LEFT);
                         break;
 
                     case "X":
                         swiftBot.setUnderlight(Underlight.FRONT_RIGHT, yellow);
-                        Thread.sleep(1000);
+                        Thread.sleep(waitTime);
                         swiftBot.disableUnderlight(Underlight.FRONT_RIGHT);
                         break;
 
                     case "Y":
                         swiftBot.setUnderlight(Underlight.BACK_RIGHT, green);
-                        Thread.sleep(1000);
+                        Thread.sleep(waitTime);
                         swiftBot.disableUnderlight(Underlight.BACK_RIGHT);
                         break;
                         
@@ -84,15 +153,23 @@ public class TestWhile {
                 String[] pressedButton = {" "};
 
                 try {
-
-                    long endtime = System.currentTimeMillis() + 2000;
+                	long endtime = 3000;
+                	if (Difficulty[0] == "Medium") {
+                		 endtime = System.currentTimeMillis() + 2000;}
+                	else if (Difficulty[0] == "Easy") {
+                		 endtime = System.currentTimeMillis() + 3000;}
+                	else if (Difficulty[0] == "Hard") {
+                		 endtime = System.currentTimeMillis() + 1000;}
+                	else if (Difficulty[0] == "Endless") {
+                		 endtime = System.currentTimeMillis() + (5000 - (sequence.size() * 10));}
+                	
+                	
                     
                     // Button A
                     swiftBot.enableButton(Button.A, () -> {
                         if (pressedButton[0] == " ") {
                             pressedButton[0] = "A";
-                            System.out.println("Button pressed");
-                            
+                           
                         }
                         
                     });
@@ -101,7 +178,7 @@ public class TestWhile {
                     swiftBot.enableButton(Button.B, () -> {
                         if (pressedButton[0] == " " ) {
                             pressedButton[0] = "B";
-                            System.out.println("Button pressed");
+                           
                         }
                         
                     });
@@ -110,7 +187,7 @@ public class TestWhile {
                     swiftBot.enableButton(Button.X, () -> {
                         if (pressedButton[0] == " ") {
                             pressedButton[0] = "X";
-                            System.out.println("Button pressed");
+                          
                         }
                        
                     });
@@ -119,7 +196,7 @@ public class TestWhile {
                     swiftBot.enableButton(Button.Y, () -> {
                         if (pressedButton[0] == " ") {
                             pressedButton[0] = "Y";
-                            System.out.println("Button pressed");
+                          
                         }
                         
                     });
@@ -153,7 +230,8 @@ public class TestWhile {
                         break;
                     }
 
-                    System.out.println("Correct button!");
+
+                    endtime += 300;
 
                 } catch (Exception e) {
 
@@ -166,10 +244,108 @@ public class TestWhile {
         
 
         System.out.println("Game ended.");
+        if (sequence.size() >= 5) 
+        {
+        	System.out.println("PREPARE FOR DANCE");
+        	Thread.sleep(2000);
+        	DoDance(sequence.size());
+        }
+        
         System.exit(5);
     }
     
+    public static void DoDance(int length) 
+    {
+    
+    	
+    	for (int i = 0; i < length; i++) 
+    	{
+    		swiftBot.move(100, 100, 150);
+    		swiftBot.move(-100, -100, 150);
+    		swiftBot.move(100, 0, 250);
+    		swiftBot.move(100, 100, 150);
+    		swiftBot.move(-100, -100, 150);
+    		swiftBot.move(0, 100, 250);
+    	}
+    	
+    }
+    
+    
+    public static String[] SetDifficulty() 
+    {
+    	String[] Difficulty = {" "};
+    	int[] red = new int[] {255, 0, 0};
+        int[] blue = new int[] {0, 0, 255};
+        int[] green = new int[] {0, 255, 0};
+        int[] yellow = new int[] {255, 255, 0};
+    	swiftBot.setUnderlight(Underlight.BACK_LEFT, blue);
+    	swiftBot.setUnderlight(Underlight.FRONT_LEFT, red);
+    	swiftBot.setUnderlight(Underlight.FRONT_RIGHT, yellow);
+    	swiftBot.setUnderlight(Underlight.BACK_RIGHT, green);
 
+    	
+    	System.out.println("Choose difficulty");
+    	System.out.println("A = Easy");
+    	System.out.println("B = Medium");
+    	System.out.println("X = Hard");
+    	System.out.println("Y = Endless");
+    	
+    	String[] pressedButton3 = {" "};
+    	
+    	while (pressedButton3[0] == " ") {
+    		swiftBot.disableButton(Button.A);
+        	swiftBot.disableButton(Button.B);
+        	swiftBot.disableButton(Button.X);
+        	swiftBot.disableButton(Button.Y);
+        	
+	    	// Button A
+	        swiftBot.enableButton(Button.A, () -> {
+	            if (pressedButton3[0] == " ") {
+	                pressedButton3[0] = "A";
+	                System.out.println("Easy Chosen");
+	                Difficulty[0] = "Easy";
+	            }
+	            
+	        });
+	
+	        // Button B
+	        swiftBot.enableButton(Button.B, () -> {
+	            if (pressedButton3[0] == " " ) {
+	                pressedButton3[0] = "B";
+	                System.out.println("Medium Chosen");
+	                Difficulty[0] = "Medium";
+	            }
+	            
+	        });
+	
+	        // Button X
+	        swiftBot.enableButton(Button.X, () -> {
+	            if (pressedButton3[0] == " ") {
+	                pressedButton3[0] = "X";
+	                System.out.println("Hard Chosen");
+	                Difficulty[0] = "Hard";
+	            }
+	           
+	        });
+	
+	        // Button Y
+	        swiftBot.enableButton(Button.Y, () -> {
+	            if (pressedButton3[0] == " ") {
+	                pressedButton3[0] = "Y";
+	                System.out.println("Endless Chosen");
+	                Difficulty[0] = "Endless";
+	            }
+	            
+	        });
+    	}
+    	
+    	swiftBot.disableUnderlight(Underlight.BACK_RIGHT);
+    	swiftBot.disableUnderlight(Underlight.FRONT_RIGHT);
+    	swiftBot.disableUnderlight(Underlight.FRONT_LEFT);
+    	swiftBot.disableUnderlight(Underlight.BACK_LEFT);
+    	
+        return Difficulty;
+    }
     
     
     
