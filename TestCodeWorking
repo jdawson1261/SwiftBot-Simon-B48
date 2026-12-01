@@ -1,0 +1,162 @@
+
+import swiftbot.*;
+import java.util.ArrayList;
+
+public class TestWhile {
+
+    static SwiftBotAPI swiftBot;
+
+    public static void main(String[] args) throws InterruptedException {
+
+        int[] red = new int[] {255, 0, 0};
+        int[] blue = new int[] {0, 0, 255};
+        int[] green = new int[] {0, 255, 0};
+        int[] yellow = new int[] {0, 255, 255};
+        swiftBot = SwiftBotAPI.INSTANCE;
+        boolean[] Contor = {true};
+
+        ArrayList<String> sequence = new ArrayList<>();
+
+        // Initialise SwiftBot here using your library's
+        // required initialisation method.
+
+        while (Contor[0]) {
+
+            int randomNum = (int) (Math.random() * 4);
+
+            switch (randomNum) {
+                case 0:
+                    sequence.add("A");
+                    break;
+                case 1:
+                    sequence.add("B");
+                    break;
+                case 2:
+                    sequence.add("X");
+                    break;
+                case 3:
+                    sequence.add("Y");
+                    break;
+            }
+
+            // Display the sequence
+            for (String step : sequence) {
+            	
+                switch (step) {
+
+                    case "A":
+                        swiftBot.setUnderlight(Underlight.FRONT_LEFT, red);
+                        Thread.sleep(1000);
+                        swiftBot.disableUnderlight(Underlight.FRONT_LEFT);
+                        break;
+
+                    case "B":
+                        swiftBot.setUnderlight(Underlight.BACK_LEFT, blue);
+                        Thread.sleep(1000);
+                        swiftBot.disableUnderlight(Underlight.BACK_LEFT);
+                        break;
+
+                    case "X":
+                        swiftBot.setUnderlight(Underlight.FRONT_RIGHT, yellow);
+                        Thread.sleep(1000);
+                        swiftBot.disableUnderlight(Underlight.FRONT_RIGHT);
+                        break;
+
+                    case "Y":
+                        swiftBot.setUnderlight(Underlight.BACK_RIGHT, green);
+                        Thread.sleep(1000);
+                        swiftBot.disableUnderlight(Underlight.BACK_RIGHT);
+                        break;
+                }
+            }
+
+            // User repeats the sequence
+            for (String step : sequence) {
+            	swiftBot.disableButton(Button.A);
+            	swiftBot.disableButton(Button.B);
+            	swiftBot.disableButton(Button.X);
+            	swiftBot.disableButton(Button.Y);
+                final String expectedStep = step;
+
+                String[] pressedButton = {null};
+
+                try {
+
+                    long endtime = System.currentTimeMillis() + 4000;
+                    
+                    // Button A
+                    swiftBot.enableButton(Button.A, () -> {
+                        if (pressedButton[0] == null) {
+                            pressedButton[0] = "A";
+                            System.out.println("Button pressed");
+                            
+                        }
+                        
+                    });
+
+                    // Button B
+                    swiftBot.enableButton(Button.B, () -> {
+                        if (pressedButton[0] == null) {
+                            pressedButton[0] = "B";
+                            System.out.println("Button pressed");
+                        }
+                        
+                    });
+
+                    // Button X
+                    swiftBot.enableButton(Button.X, () -> {
+                        if (pressedButton[0] == null) {
+                            pressedButton[0] = "X";
+                            System.out.println("Button pressed");
+                        }
+                       
+                    });
+
+                    // Button Y
+                    swiftBot.enableButton(Button.Y, () -> {
+                        if (pressedButton[0] == null) {
+                            pressedButton[0] = "Y";
+                            System.out.println("Button pressed");
+                        }
+                        
+                    });
+
+                    // Wait for button press or timeout
+                    while (System.currentTimeMillis() < endtime
+                            && pressedButton[0] == null) {
+                 
+                        Thread.sleep(2000);
+                    }
+
+
+                    // Check whether time ran out
+                    if (pressedButton[0] == null) {
+
+                        System.out.println("The time has ran out");
+                        Contor[0] = false;
+                        break;
+                    }
+
+                    // Check whether the correct button was pressed
+                    if (!pressedButton[0].equals(expectedStep)) {
+
+                        System.out.println("Wrong button! Game over.");
+                        Contor[0] = false;
+                        break;
+                    }
+
+                    System.out.println("Correct button!");
+
+                } catch (Exception e) {
+
+                    System.out.println("ERROR occurred when setting up buttons.");
+                    e.printStackTrace();
+                    System.exit(5);
+                }
+            }
+        }
+
+        System.out.println("Game ended.");
+        System.exit(5);
+    }
+}
