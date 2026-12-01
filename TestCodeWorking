@@ -11,7 +11,7 @@ public class TestWhile {
         int[] red = new int[] {255, 0, 0};
         int[] blue = new int[] {0, 0, 255};
         int[] green = new int[] {0, 255, 0};
-        int[] yellow = new int[] {0, 255, 255};
+        int[] yellow = new int[] {255, 255, 0};
         swiftBot = SwiftBotAPI.INSTANCE;
         boolean[] Contor = {true};
 
@@ -43,7 +43,7 @@ public class TestWhile {
             for (String step : sequence) {
             	
                 switch (step) {
-
+                
                     case "A":
                         swiftBot.setUnderlight(Underlight.FRONT_LEFT, red);
                         Thread.sleep(1000);
@@ -67,8 +67,11 @@ public class TestWhile {
                         Thread.sleep(1000);
                         swiftBot.disableUnderlight(Underlight.BACK_RIGHT);
                         break;
+                        
                 }
+                Thread.sleep(100);
             }
+            System.out.println("GO!");
 
             // User repeats the sequence
             for (String step : sequence) {
@@ -78,15 +81,15 @@ public class TestWhile {
             	swiftBot.disableButton(Button.Y);
                 final String expectedStep = step;
 
-                String[] pressedButton = {null};
+                String[] pressedButton = {" "};
 
                 try {
 
-                    long endtime = System.currentTimeMillis() + 4000;
+                    long endtime = System.currentTimeMillis() + 2000;
                     
                     // Button A
                     swiftBot.enableButton(Button.A, () -> {
-                        if (pressedButton[0] == null) {
+                        if (pressedButton[0] == " ") {
                             pressedButton[0] = "A";
                             System.out.println("Button pressed");
                             
@@ -96,7 +99,7 @@ public class TestWhile {
 
                     // Button B
                     swiftBot.enableButton(Button.B, () -> {
-                        if (pressedButton[0] == null) {
+                        if (pressedButton[0] == " " ) {
                             pressedButton[0] = "B";
                             System.out.println("Button pressed");
                         }
@@ -105,7 +108,7 @@ public class TestWhile {
 
                     // Button X
                     swiftBot.enableButton(Button.X, () -> {
-                        if (pressedButton[0] == null) {
+                        if (pressedButton[0] == " ") {
                             pressedButton[0] = "X";
                             System.out.println("Button pressed");
                         }
@@ -114,7 +117,7 @@ public class TestWhile {
 
                     // Button Y
                     swiftBot.enableButton(Button.Y, () -> {
-                        if (pressedButton[0] == null) {
+                        if (pressedButton[0] == " ") {
                             pressedButton[0] = "Y";
                             System.out.println("Button pressed");
                         }
@@ -123,14 +126,19 @@ public class TestWhile {
 
                     // Wait for button press or timeout
                     while (System.currentTimeMillis() < endtime
-                            && pressedButton[0] == null) {
+                            && pressedButton[0] == " ") {
+                    	Thread.sleep(100);
+                    	if (pressedButton[0].equals(expectedStep)) 
+                    	{
+                    		break;
+                    	}
                  
-                        Thread.sleep(2000);
+                      
                     }
 
 
                     // Check whether time ran out
-                    if (pressedButton[0] == null) {
+                    if (pressedButton[0] == " ") {
 
                         System.out.println("The time has ran out");
                         Contor[0] = false;
@@ -155,8 +163,27 @@ public class TestWhile {
                 }
             }
         }
+        
 
         System.out.println("Game ended.");
         System.exit(5);
     }
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 }
